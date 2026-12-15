@@ -1,7 +1,7 @@
 // QYURO PAY — konfigurasi kontak
 // Ganti nomor di bawah dengan nomor WhatsApp bisnis format internasional tanpa tanda +.
 // Contoh Indonesia: 6281234567890
-const WHATSAPP_NUMBER = "628XXXXXXXXXX";
+const WHATSAPP_NUMBER = "6285722524363";
 
 // Ganti dengan username Instagram bisnis (tanpa tanda @).
 const INSTAGRAM_USERNAME = "qyuropay";
