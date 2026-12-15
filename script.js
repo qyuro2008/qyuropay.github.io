@@ -4,7 +4,7 @@
 const WHATSAPP_NUMBER = "6285722524363";
 
 // Ganti dengan username Instagram bisnis (tanpa tanda @).
-const INSTAGRAM_USERNAME = "qyuropay";
+const INSTAGRAM_USERNAME = "qyuro.pay";
 
 const whatsappButton = document.getElementById("whatsappButton");
 const instagramLink = document.getElementById("instagramLink");
