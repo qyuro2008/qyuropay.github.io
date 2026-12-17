@@ -214,73 +214,36 @@ if (orderForm) {
 }
 
 
-// === Interactive voxel mascot: cursor, scroll, product selection, checkout ===
+// Interaksi maskot: arah pandang mengikuti pointer, pose merespons layanan dan pesanan.
 (() => {
-  const mascot = document.getElementById("qMascot");
-  const character = document.getElementById("voxelCharacter");
-  const bubble = document.getElementById("mascotBubble");
-  if (!mascot || !character || !bubble) return;
-
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let bubbleTimer;
-  const say = (message, mood = "") => {
-    bubble.textContent = message;
-    mascot.classList.remove("is-happy", "is-pointing", "is-thinking", "is-talking");
-    if (mood) mascot.classList.add(mood);
-    mascot.classList.add("is-talking");
-    window.clearTimeout(bubbleTimer);
-    bubbleTimer = window.setTimeout(() => {
-      mascot.classList.remove("is-talking", "is-happy", "is-pointing", "is-thinking");
-    }, 2600);
-  };
-
-  if (!prefersReduced) {
-    let lastMove = 0;
-    document.addEventListener("mousemove", (event) => {
-      const now = performance.now();
-      if (now - lastMove < 35) return;
-      lastMove = now;
-      const rect = character.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + 42;
-      const dx = Math.max(-5, Math.min(5, (event.clientX - centerX) / 34));
-      const dy = Math.max(-3, Math.min(3, (event.clientY - centerY) / 48));
-      character.style.transform = `translate(${dx}px,${dy}px)`;
-      character.querySelectorAll(".eye").forEach((eye) => {
-        eye.style.transform = `translate(${dx * .35}px,${dy * .3}px)`;
-      });
+  const stage = document.querySelector('.mascot-stage');
+  const mascot = document.getElementById('heroMascot');
+  const chat = document.getElementById('mascotChat');
+  if (!stage || !mascot) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced) {
+    stage.addEventListener('pointermove', (event) => {
+      const rect = stage.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      mascot.style.setProperty('--look-x', `${Math.max(-9, Math.min(9, x * 18))}px`);
+      mascot.style.setProperty('--look-y', `${Math.max(-5, Math.min(5, y * 10))}px`);
     }, {passive:true});
+    stage.addEventListener('pointerleave', () => {
+      mascot.style.setProperty('--look-x', '0px'); mascot.style.setProperty('--look-y', '0px');
+    });
   }
-
-  let scrollCue = 0;
-  window.addEventListener("scroll", () => {
-    const current = window.scrollY;
-    if (Math.abs(current - scrollCue) < 180) return;
-    scrollCue = current;
-    const services = document.getElementById("layanan");
-    const order = document.getElementById("pesan");
-    if (order && order.getBoundingClientRect().top < window.innerHeight * .65) {
-      say("Pilih produk yang kamu butuhkan ya.", "is-pointing");
-    } else if (services && services.getBoundingClientRect().top < window.innerHeight * .65) {
-      say("Cek layanan yang tersedia di sini!", "is-pointing");
-    }
-  }, {passive:true});
-
-  document.querySelectorAll(".service-card, [data-service]").forEach((item) => {
-    item.addEventListener("mouseenter", () => say("Mau pesan layanan ini? Klik untuk mulai.", "is-pointing"));
-    item.addEventListener("focus", () => say("Mau pesan layanan ini? Klik untuk mulai.", "is-pointing"));
+  const react = (message, mode='is-happy') => {
+    stage.classList.remove('is-happy','is-thinking');
+    stage.classList.add(mode);
+    if (chat) chat.querySelector('small').textContent = message;
+    window.setTimeout(() => stage.classList.remove(mode), 1500);
+  };
+  document.querySelectorAll('.service-card').forEach(card => {
+    card.addEventListener('mouseenter', () => react(`Lagi cari ${card.querySelector('h3')?.textContent || 'layanan'}? Pilih aja, ya.`, 'is-thinking'));
+    card.addEventListener('focusin', () => react('Yuk, pilih layanan yang kamu butuhkan.', 'is-thinking'));
   });
-
-  const category = document.getElementById("orderCategory");
-  const product = document.getElementById("orderProduct");
-  if (category) category.addEventListener("change", () => say("Sip, kategorinya sudah dipilih.", "is-thinking"));
-  if (product) product.addEventListener("change", () => say("Pilihan produk sudah dicatat. Lanjut isi tujuan ya.", "is-pointing"));
-
-  const form = document.getElementById("orderForm");
-  if (form) form.addEventListener("submit", () => {
-    if (form.checkValidity()) say("Siap! Pesananmu diteruskan ke admin.", "is-happy");
-  });
-
-  mascot.addEventListener("mouseenter", () => say("Aku maskot QYURO PAY. Siap bantu!", "is-happy"));
-  mascot.addEventListener("click", () => say("Pilih layanan, isi data, lalu konfirmasi lewat WhatsApp.", "is-talking"));
+  const orderForm = document.getElementById('orderForm');
+  if (orderForm) orderForm.addEventListener('submit', () => react('Pesanan siap dikirim! Pastikan datanya sudah benar.'));
+  document.querySelectorAll('.hero-actions a, .nav-cta').forEach(link => link.addEventListener('click', () => react('Siap bantu! Kita lanjut ke pemesanan.')));
 })();
