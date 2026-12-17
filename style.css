@@ -24,3 +24,31 @@ body{position:relative;isolation:isolate;background:#050b18}
 .loader-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#347df0,#68e0ff);box-shadow:0 0 12px #54bdff;transition:width .06s linear}
 .loader-caption{margin-top:12px;font:600 8px Manrope,sans-serif;letter-spacing:2.5px;color:#7188a8}
 @media(prefers-reduced-motion:reduce){.page-loader{transition:none}.button,.service-card{transition:none}}
+
+
+/* === ORDER FORM: QYURO PAY === */
+.order-section{border-top:1px solid var(--line)}
+.order-layout{display:grid;grid-template-columns:1.08fr .92fr;gap:20px;align-items:start}
+.order-form,.order-summary{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(17,30,50,.96),rgba(9,19,35,.96));padding:26px}
+.order-form{display:grid;gap:17px}
+.form-group{display:grid;gap:8px}
+.form-group label{font-size:12px;font-weight:700;color:#dce8f8}
+.form-group select,.form-group input,.form-group textarea{width:100%;border:1px solid #2a405e;border-radius:10px;background:#0b1729;color:var(--text);padding:13px 14px;font:500 13px "DM Sans",sans-serif;outline:none}
+.form-group select:focus,.form-group input:focus,.form-group textarea:focus{border-color:#4da4f5;box-shadow:0 0 0 3px #3188e51c}
+.form-group select option{background:#0b1729;color:#fff}
+.form-group textarea{resize:vertical;min-height:82px}
+.form-group small,.order-disclaimer{font-size:10px;color:#8296b2;line-height:1.7}
+.order-submit{border:0;cursor:pointer;width:100%;font-family:inherit}
+.order-summary{position:sticky;top:100px;padding:27px}
+.summary-label{font-size:9px;letter-spacing:2px;font-weight:800;color:#79bfff}
+.summary-icon{width:48px;height:48px;border-radius:14px;background:#1a3c68;color:#8acaff;display:grid;place-items:center;font-size:23px;margin:24px 0 15px}
+.order-summary h3{font:800 21px Manrope;margin:0 0 4px}
+.order-summary>p{font-size:12px;color:var(--muted);margin:0}
+.summary-divider{height:1px;background:var(--line);margin:22px 0}
+.summary-row,.summary-total{display:flex;justify-content:space-between;gap:15px;font-size:11px;margin:13px 0;color:var(--muted)}
+.summary-row strong,.summary-total strong{color:#eaf3ff;text-align:right}
+.summary-total{border-top:1px solid var(--line);padding-top:18px;margin-top:20px;align-items:center}
+.summary-total strong{color:#7fc5ff}
+.summary-safe{display:flex;gap:9px;margin-top:22px;padding:12px;border-radius:10px;background:#12372f;color:#a9e8cf;font-size:10px;line-height:1.6}
+.summary-safe span{font-weight:900;color:#62e0a9}
+@media(max-width:700px){.order-layout{grid-template-columns:1fr}.order-summary{position:static;order:-1}.order-form,.order-summary{padding:21px}}

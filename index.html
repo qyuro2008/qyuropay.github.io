@@ -32,6 +32,7 @@
       <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
       <div class="nav-links" id="navLinks">
         <a href="#layanan">Layanan</a>
+        <a href="#pesan">Pesan</a>
         <a href="#tentang">Tentang</a>
         <a href="#cara-pesan">Cara Pesan</a>
         <a class="nav-cta" href="#kontak">Hubungi Kami <span>↗</span></a>
@@ -46,7 +47,7 @@
         <h1>Urus kebutuhan digital jadi <span>lebih mudah.</span></h1>
         <p class="hero-text">Isi pulsa, beli paket data, token listrik, dan kebutuhan digital lainnya melalui QYURO PAY. Praktis, jelas, dan tinggal pesan.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#kontak">Pesan Sekarang <span>↗</span></a>
+          <a class="button button-primary" href="#pesan">Pesan Sekarang <span>↗</span></a>
           <a class="button button-quiet" href="#layanan">Lihat Layanan <span>↓</span></a>
         </div>
         <div class="trust-line"><span class="trust-icon">✓</span> Informasi harga jelas <i></i> Konfirmasi sebelum transaksi</div>
@@ -81,6 +82,54 @@
       <p class="small-note">Ketersediaan produk, biaya admin, dan harga dapat berubah mengikuti penyedia layanan. Konfirmasi total pembayaran sebelum transaksi.</p>
     </section>
 
+    <section class="order-section section container" id="pesan">
+      <div class="section-heading">
+        <div><div class="eyebrow">PEMESANAN MUDAH</div><h2>Pilih kebutuhan,<br><span>kami bantu proses.</span></h2></div>
+        <p>Pilih kategori dan produk, isi nomor tujuan, lalu lanjutkan pesanan melalui WhatsApp admin.</p>
+      </div>
+      <div class="order-layout">
+        <form class="order-form" id="orderForm">
+          <div class="form-group">
+            <label for="orderCategory">Kategori layanan</label>
+            <select id="orderCategory" required>
+              <option value="Pulsa">Pulsa</option>
+              <option value="Paket Data">Paket Data</option>
+              <option value="Token Listrik">Token Listrik</option>
+              <option value="Top-up E-Wallet">Top-up E-Wallet</option>
+              <option value="Top-up Game">Top-up Game</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="orderProduct">Pilih produk / nominal</label>
+            <select id="orderProduct" required></select>
+          </div>
+          <div class="form-group">
+            <label for="orderTarget" id="targetLabel">Nomor tujuan</label>
+            <input id="orderTarget" type="text" inputmode="numeric" autocomplete="off" placeholder="Contoh: 08xxxxxxxxxx" maxlength="30" required>
+            <small id="targetHint">Pastikan nomor tujuan sudah benar.</small>
+          </div>
+          <div class="form-group">
+            <label for="orderNote">Catatan (opsional)</label>
+            <textarea id="orderNote" rows="3" maxlength="250" placeholder="Tulis catatan jika diperlukan"></textarea>
+          </div>
+          <button class="button button-primary order-submit" type="submit">Lanjutkan ke WhatsApp <span>↗</span></button>
+          <p class="order-disclaimer">Harga dan ketersediaan akan dikonfirmasi admin sebelum pembayaran. Jangan melakukan pembayaran sebelum menerima total resmi dari admin.</p>
+        </form>
+        <aside class="order-summary">
+          <div class="summary-label">RINGKASAN PESANAN</div>
+          <div class="summary-icon">▣</div>
+          <h3 id="summaryCategory">Pulsa</h3>
+          <p id="summaryProduct">Pulsa 5.000</p>
+          <div class="summary-divider"></div>
+          <div class="summary-row"><span>Nomor / ID tujuan</span><strong id="summaryTarget">Belum diisi</strong></div>
+          <div class="summary-row"><span>Harga</span><strong>Konfirmasi admin</strong></div>
+          <div class="summary-total"><span>Total pembayaran</span><strong>Menunggu konfirmasi</strong></div>
+          <div class="summary-safe"><span>✓</span> Pesanan belum diproses sampai detail dan pembayaran dikonfirmasi admin.</div>
+        </aside>
+      </div>
+    </section>
+
+
     <section class="about-section section" id="tentang">
       <div class="container about-wrap">
         <div class="about-art">
@@ -94,19 +143,19 @@
     <section class="steps-section section container" id="cara-pesan">
       <div class="section-heading centered"><div><div class="eyebrow">GAMPANG BANGET</div><h2>Pesan dalam <span>3 langkah.</span></h2></div><p>Alur pemesanan sederhana supaya kamu tahu apa yang perlu disiapkan.</p></div>
       <div class="steps-grid">
-        <div class="step"><span class="step-number">01</span><div class="step-icon">✉</div><h3>Hubungi admin</h3><p>Kirim jenis layanan dan nomor tujuan melalui WhatsApp.</p></div>
-        <div class="step"><span class="step-number">02</span><div class="step-icon">₿</div><h3>Konfirmasi detail</h3><p>Admin menginformasikan ketersediaan dan total pembayaran.</p></div>
-        <div class="step"><span class="step-number">03</span><div class="step-icon">✓</div><h3>Transaksi diproses</h3><p>Ikuti instruksi pembayaran, lalu simpan bukti transaksi.</p></div>
+        <div class="step"><span class="step-number">01</span><div class="step-icon">▤</div><h3>Pilih pesanan</h3><p>Pilih kategori, produk, nominal, dan isi nomor tujuan di website.</p></div>
+        <div class="step"><span class="step-number">02</span><div class="step-icon">✉</div><h3>Konfirmasi admin</h3><p>Pesanan terkirim ke WhatsApp. Admin mengecek harga dan ketersediaan.</p></div>
+        <div class="step"><span class="step-number">03</span><div class="step-icon">✓</div><h3>Selesaikan transaksi</h3><p>Setelah harga dan pembayaran disepakati, admin memproses pesanan.</p></div>
       </div>
     </section>
 
     <section class="contact-section section container" id="kontak">
       <div class="contact-panel">
-        <div><div class="eyebrow">SIAP MEMESAN?</div><h2>Mulai dari satu<br><span>pesan sederhana.</span></h2><p>Hubungi QYURO PAY untuk menanyakan layanan, harga, dan ketersediaan produk.</p></div>
+        <div><div class="eyebrow">SIAP MEMESAN?</div><h2>Mulai dari satu<br><span>pesan sederhana.</span></h2><p>Pilih produk melalui form pemesanan atau hubungi admin jika membutuhkan bantuan.</p></div>
         <div class="contact-actions">
           <a class="button button-primary" id="whatsappButton" href="#" target="_blank" rel="noopener">Chat WhatsApp <span>↗</span></a>
           <a class="social-link" id="instagramLink" href="#" target="_blank" rel="noopener">Instagram <span>↗</span></a>
-          <p class="contact-hint">Ganti nomor WhatsApp dan username Instagram pada file <code>script.js</code> sebelum website dipublikasikan.</p>
+          <p class="contact-hint">Harga akhir dan ketersediaan selalu dikonfirmasi admin sebelum pembayaran.</p>
         </div>
       </div>
     </section>

@@ -125,3 +125,90 @@ navLinks.querySelectorAll("a").forEach((link) => {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 updateContactLinks();
+
+
+// === Form pemesanan QYURO PAY ===
+const orderCategory = document.getElementById("orderCategory");
+const orderProduct = document.getElementById("orderProduct");
+const orderTarget = document.getElementById("orderTarget");
+const orderNote = document.getElementById("orderNote");
+const orderForm = document.getElementById("orderForm");
+
+const ORDER_OPTIONS = {
+  "Pulsa": ["5.000","10.000","15.000","20.000","25.000","50.000","100.000"],
+  "Paket Data": ["Paket data 1 GB","Paket data 3 GB","Paket data 5 GB","Paket data 10 GB","Paket data lainnya (konfirmasi admin)"],
+  "Token Listrik": ["Token Rp20.000","Token Rp50.000","Token Rp100.000","Token Rp200.000","Token lainnya (konfirmasi admin)"],
+  "Top-up E-Wallet": ["DANA","OVO","GoPay","ShopeePay","LinkAja"],
+  "Top-up Game": ["Mobile Legends","Free Fire","PUBG Mobile","Game lainnya (konfirmasi admin)"]
+};
+
+const TARGET_CONFIG = {
+  "Pulsa": ["Nomor HP tujuan","Masukkan nomor HP (contoh: 08xxxxxxxxxx)"],
+  "Paket Data": ["Nomor HP tujuan","Masukkan nomor HP (contoh: 08xxxxxxxxxx)"],
+  "Token Listrik": ["Nomor meter / ID pelanggan","Masukkan nomor meter atau ID pelanggan"],
+  "Top-up E-Wallet": ["Nomor akun / HP tujuan","Masukkan nomor HP akun e-wallet"],
+  "Top-up Game": ["User ID / Player ID","Masukkan User ID atau Player ID game"]
+};
+
+function refreshOrderProducts() {
+  if (!orderCategory || !orderProduct) return;
+  const category = orderCategory.value;
+  orderProduct.innerHTML = "";
+  (ORDER_OPTIONS[category] || []).forEach((item) => {
+    const option = document.createElement("option");
+    option.value = item;
+    option.textContent = item;
+    orderProduct.appendChild(option);
+  });
+  const config = TARGET_CONFIG[category] || ["Nomor / ID tujuan","Masukkan data tujuan"];
+  document.getElementById("targetLabel").textContent = config[0];
+  orderTarget.placeholder = config[1];
+  document.getElementById("targetHint").textContent = category === "Top-up Game"
+    ? "Untuk beberapa game, admin mungkin perlu meminta server atau zone ID."
+    : "Periksa kembali data tujuan sebelum mengirim pesanan.";
+  updateOrderSummary();
+}
+
+function updateOrderSummary() {
+  if (!orderCategory || !orderProduct) return;
+  document.getElementById("summaryCategory").textContent = orderCategory.value;
+  document.getElementById("summaryProduct").textContent = orderProduct.value;
+  document.getElementById("summaryTarget").textContent = orderTarget.value.trim() || "Belum diisi";
+}
+
+if (orderCategory) {
+  orderCategory.addEventListener("change", refreshOrderProducts);
+  orderProduct.addEventListener("change", updateOrderSummary);
+  orderTarget.addEventListener("input", updateOrderSummary);
+  refreshOrderProducts();
+}
+
+if (orderForm) {
+  orderForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const category = orderCategory.value;
+    const product = orderProduct.value;
+    const target = orderTarget.value.trim();
+    const note = orderNote.value.trim();
+    if (!target) {
+      orderTarget.focus();
+      alert("Silakan isi nomor atau ID tujuan terlebih dahulu.");
+      return;
+    }
+    if (!/^62\d{8,13}$/.test(WHATSAPP_NUMBER)) {
+      alert("Nomor WhatsApp admin belum dikonfigurasi dengan benar.");
+      return;
+    }
+    const message = [
+      "Halo QYURO PAY, saya ingin memesan:",
+      "",
+      "Kategori: " + category,
+      "Produk/Nominal: " + product,
+      TARGET_CONFIG[category][0] + ": " + target,
+      note ? "Catatan: " + note : "",
+      "",
+      "Mohon konfirmasi ketersediaan dan total harga sebelum saya melakukan pembayaran."
+    ].filter(Boolean).join("\n");
+    window.open(buildWhatsAppUrl(message), "_blank", "noopener");
+  });
+}
