@@ -52,3 +52,39 @@ body{position:relative;isolation:isolate;background:#050b18}
 .summary-safe{display:flex;gap:9px;margin-top:22px;padding:12px;border-radius:10px;background:#12372f;color:#a9e8cf;font-size:10px;line-height:1.6}
 .summary-safe span{font-weight:900;color:#62e0a9}
 @media(max-width:700px){.order-layout{grid-template-columns:1fr}.order-summary{position:static;order:-1}.order-form,.order-summary{padding:21px}}
+
+
+/* === QYURO voxel companion === */
+.q-mascot{position:fixed;right:24px;bottom:18px;z-index:30;width:116px;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;pointer-events:none}
+.mascot-bubble{position:absolute;right:92px;bottom:104px;width:max-content;max-width:190px;padding:9px 12px;border:1px solid #345477;border-radius:12px 12px 3px 12px;background:#13243a;color:#eaf4ff;font:600 10px/1.45 "DM Sans",sans-serif;box-shadow:0 8px 24px #0006;opacity:0;transform:translateY(6px) scale(.96);transition:.22s;white-space:normal}
+.q-mascot.is-talking .mascot-bubble,.q-mascot:hover .mascot-bubble{opacity:1;transform:translateY(0) scale(1)}
+.voxel-character{position:relative;width:92px;height:145px;transform:translateY(0);transform-style:preserve-3d;transition:transform .22s ease;filter:drop-shadow(0 10px 10px #0005);pointer-events:auto;cursor:default}
+.q-mascot.is-happy .voxel-character{animation:mascot-hop .55s ease}
+.q-mascot.is-pointing .mascot-arm.arm-right{transform:rotate(-72deg) translate(-3px,-8px)}
+.q-mascot.is-thinking .mascot-head-wrap{transform:rotate(7deg)}
+.mascot-shadow{position:absolute;bottom:0;left:17px;width:60px;height:9px;border-radius:50%;background:#0008;filter:blur(5px)}
+.mascot-head-wrap{position:absolute;top:2px;left:20px;width:54px;height:57px;transition:transform .25s;z-index:3}
+.mascot-head{position:absolute;top:12px;left:4px;width:46px;height:43px;background:linear-gradient(135deg,#f5d6bd,#dcae91);border:2px solid #9c796b;border-radius:7px;box-shadow:inset -5px -3px #c99c83}
+.ear{position:absolute;top:16px;width:6px;height:12px;background:#dcae91;border:1px solid #9c796b}
+.ear-left{left:-6px}.ear-right{right:-6px}
+.mascot-hair{position:absolute;top:5px;left:4px;width:47px;height:19px;background:#171b24;border-radius:8px 9px 3px 2px;z-index:2;clip-path:polygon(0 0,100% 0,100% 72%,82% 58%,70% 100%,55% 64%,42% 90%,30% 59%,0 82%)}
+.headphone-band{position:absolute;top:0;left:8px;width:39px;height:27px;border:5px solid #111923;border-bottom:0;border-radius:24px 24px 0 0;z-index:1}
+.headphone-cup{position:absolute;top:19px;width:9px;height:19px;border:2px solid #7c8da3;background:#171f2c;border-radius:4px;z-index:4}
+.cup-left{left:0}.cup-right{right:0}
+.eye{position:absolute;top:19px;width:4px;height:5px;background:#222a34;border-radius:1px;transition:transform .12s}
+.eye-left{left:12px}.eye-right{right:12px}
+.mascot-nose{position:absolute;top:26px;left:21px;width:4px;height:4px;background:#c58e76}
+.mascot-mouth{position:absolute;bottom:7px;left:18px;width:10px;height:4px;border-bottom:2px solid #875b52;border-radius:0 0 8px 8px}
+.mascot-neck{position:absolute;top:57px;left:39px;width:16px;height:9px;background:#d3a58b;z-index:2}
+.mascot-body{position:absolute;top:63px;left:18px;width:57px;height:47px;background:linear-gradient(135deg,#aeb8c5,#737f8e);border:2px solid #566273;border-radius:7px 7px 4px 4px;z-index:2}
+.hoodie-pocket{position:absolute;bottom:7px;left:15px;width:23px;height:10px;border:1px solid #596575;border-top:0;border-radius:0 0 5px 5px}
+.mascot-arm{position:absolute;top:5px;width:13px;height:38px;background:#8d99a8;border:2px solid #596575;border-radius:4px;transform-origin:7px 5px;transition:transform .25s}
+.arm-left{left:-10px;transform:rotate(8deg)}.arm-right{right:-10px;transform:rotate(-8deg)}
+.mascot-legs{position:absolute;top:108px;left:25px;display:flex;gap:8px}
+.leg{width:17px;height:24px;background:#171d29;border:2px solid #090e17;border-radius:2px}
+.mascot-shoes{position:absolute;top:128px;left:20px;display:flex;gap:11px}
+.shoe{width:25px;height:10px;background:#080d15;border:1px solid #394354;border-radius:3px 5px 2px 2px}
+.mascot-caption{font:700 8px/1 "DM Sans",sans-serif;letter-spacing:.8px;color:#8da8c7;margin-top:3px;text-transform:uppercase}
+@keyframes mascot-hop{0%,100%{transform:translateY(0)}35%{transform:translateY(-17px) rotate(-4deg)}70%{transform:translateY(1px) rotate(3deg)}}
+@media(max-width:700px){.q-mascot{right:8px;bottom:9px;transform:scale(.82);transform-origin:bottom right}.mascot-bubble{right:78px;bottom:90px;max-width:155px}}
+@media(prefers-reduced-motion:reduce){.voxel-character,.mascot-head-wrap,.mascot-arm,.mascot-bubble{transition:none!important}.q-mascot.is-happy .voxel-character{animation:none}}

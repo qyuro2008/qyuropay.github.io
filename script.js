@@ -212,3 +212,75 @@ if (orderForm) {
     window.open(buildWhatsAppUrl(message), "_blank", "noopener");
   });
 }
+
+
+// === Interactive voxel mascot: cursor, scroll, product selection, checkout ===
+(() => {
+  const mascot = document.getElementById("qMascot");
+  const character = document.getElementById("voxelCharacter");
+  const bubble = document.getElementById("mascotBubble");
+  if (!mascot || !character || !bubble) return;
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let bubbleTimer;
+  const say = (message, mood = "") => {
+    bubble.textContent = message;
+    mascot.classList.remove("is-happy", "is-pointing", "is-thinking", "is-talking");
+    if (mood) mascot.classList.add(mood);
+    mascot.classList.add("is-talking");
+    window.clearTimeout(bubbleTimer);
+    bubbleTimer = window.setTimeout(() => {
+      mascot.classList.remove("is-talking", "is-happy", "is-pointing", "is-thinking");
+    }, 2600);
+  };
+
+  if (!prefersReduced) {
+    let lastMove = 0;
+    document.addEventListener("mousemove", (event) => {
+      const now = performance.now();
+      if (now - lastMove < 35) return;
+      lastMove = now;
+      const rect = character.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + 42;
+      const dx = Math.max(-5, Math.min(5, (event.clientX - centerX) / 34));
+      const dy = Math.max(-3, Math.min(3, (event.clientY - centerY) / 48));
+      character.style.transform = `translate(${dx}px,${dy}px)`;
+      character.querySelectorAll(".eye").forEach((eye) => {
+        eye.style.transform = `translate(${dx * .35}px,${dy * .3}px)`;
+      });
+    }, {passive:true});
+  }
+
+  let scrollCue = 0;
+  window.addEventListener("scroll", () => {
+    const current = window.scrollY;
+    if (Math.abs(current - scrollCue) < 180) return;
+    scrollCue = current;
+    const services = document.getElementById("layanan");
+    const order = document.getElementById("pesan");
+    if (order && order.getBoundingClientRect().top < window.innerHeight * .65) {
+      say("Pilih produk yang kamu butuhkan ya.", "is-pointing");
+    } else if (services && services.getBoundingClientRect().top < window.innerHeight * .65) {
+      say("Cek layanan yang tersedia di sini!", "is-pointing");
+    }
+  }, {passive:true});
+
+  document.querySelectorAll(".service-card, [data-service]").forEach((item) => {
+    item.addEventListener("mouseenter", () => say("Mau pesan layanan ini? Klik untuk mulai.", "is-pointing"));
+    item.addEventListener("focus", () => say("Mau pesan layanan ini? Klik untuk mulai.", "is-pointing"));
+  });
+
+  const category = document.getElementById("orderCategory");
+  const product = document.getElementById("orderProduct");
+  if (category) category.addEventListener("change", () => say("Sip, kategorinya sudah dipilih.", "is-thinking"));
+  if (product) product.addEventListener("change", () => say("Pilihan produk sudah dicatat. Lanjut isi tujuan ya.", "is-pointing"));
+
+  const form = document.getElementById("orderForm");
+  if (form) form.addEventListener("submit", () => {
+    if (form.checkValidity()) say("Siap! Pesananmu diteruskan ke admin.", "is-happy");
+  });
+
+  mascot.addEventListener("mouseenter", () => say("Aku maskot QYURO PAY. Siap bantu!", "is-happy"));
+  mascot.addEventListener("click", () => say("Pilih layanan, isi data, lalu konfirmasi lewat WhatsApp.", "is-talking"));
+})();
