@@ -162,3 +162,105 @@ body{background-image:radial-gradient(ellipse at 15% 8%,rgba(190,198,208,.09),tr
   width:clamp(62px,9vw,108px);height:clamp(52px,8vh,92px);
   background:#000;border-radius:0 0 8px 0;
 }
+
+
+/* Mobile hero: keep copy on the left and mascot on the right */
+@media (max-width: 650px) {
+  .hero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.08fr) minmax(105px, .92fr) !important;
+    align-items: center !important;
+    gap: 5px !important;
+    padding-top: 30px !important;
+    padding-bottom: 34px !important;
+  }
+  .hero-copy {
+    order: 0 !important;
+    min-width: 0;
+  }
+  .hero-visual,
+  .mascot-video-stage {
+    order: 0 !important;
+    width: 100% !important;
+    height: clamp(190px, 58vw, 245px) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+    transform: none !important;
+  }
+  .mascot-video {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+  .hero h1 {
+    font-size: clamp(23px, 6.5vw, 34px) !important;
+    line-height: 1.05 !important;
+    letter-spacing: -1.5px !important;
+    overflow-wrap: normal;
+  }
+  .hero-subtitle {
+    font-size: clamp(14px, 4.2vw, 19px) !important;
+    line-height: 1.2 !important;
+    letter-spacing: -.5px !important;
+    margin-bottom: 12px !important;
+  }
+  .hero-badge {
+    font-size: 8px !important;
+    line-height: 1.35 !important;
+    padding: 6px 8px !important;
+    letter-spacing: 0 !important;
+  }
+  .hero-text {
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+  }
+  .hero-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    margin-top: 13px !important;
+  }
+  .hero-actions .button {
+    font-size: 9px !important;
+    padding: 9px 8px !important;
+    border-radius: 8px !important;
+  }
+  .hero-benefits {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px 4px !important;
+    margin-top: 15px !important;
+    padding: 10px 6px !important;
+    border-radius: 12px !important;
+  }
+  .hero-benefits > span {
+    font-size: 15px !important;
+    gap: 3px !important;
+  }
+  .hero-benefits small {
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+    text-align: center;
+  }
+}
+@media (max-width: 370px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(96px, .82fr) !important;
+    gap: 3px !important;
+  }
+  .mascot-video-stage {
+    height: 185px !important;
+  }
+  .hero h1 {
+    font-size: 22px !important;
+  }
+  .hero-actions .button {
+    font-size: 8px !important;
+    padding: 8px 6px !important;
+  }
+}
