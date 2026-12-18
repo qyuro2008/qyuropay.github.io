@@ -112,11 +112,11 @@ document.querySelectorAll("[data-service]").forEach((link) => {
 
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
-menuToggle.addEventListener("click", () => {
+if (menuToggle && navLinks) menuToggle.addEventListener("click", () => {
   const isOpen = navLinks.classList.toggle("open");
   menuToggle.setAttribute("aria-expanded", String(isOpen));
 });
-navLinks.querySelectorAll("a").forEach((link) => {
+if (navLinks) navLinks.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
     navLinks.classList.remove("open");
     menuToggle.setAttribute("aria-expanded", "false");
@@ -131,6 +131,8 @@ updateContactLinks();
 const orderCategory = document.getElementById("orderCategory");
 const orderProduct = document.getElementById("orderProduct");
 const orderTarget = document.getElementById("orderTarget");
+const orderServer = document.getElementById("orderServer");
+const serverGroup = document.getElementById("serverGroup");
 const orderNote = document.getElementById("orderNote");
 const orderForm = document.getElementById("orderForm");
 
@@ -138,7 +140,16 @@ const ORDER_OPTIONS = {
   "Pulsa": ["5.000","10.000","15.000","20.000","25.000","50.000","100.000"],
   "Paket Data": ["Paket data 1 GB","Paket data 3 GB","Paket data 5 GB","Paket data 10 GB","Paket data lainnya (konfirmasi admin)"],
   "Token Listrik": ["Token Rp20.000","Token Rp50.000","Token Rp100.000","Token Rp200.000","Token lainnya (konfirmasi admin)"],
-  "Top-up E-Wallet": ["DANA","OVO","GoPay","ShopeePay","LinkAja"],
+  "Top-up E-Wallet": ["DANA","OVO","GoPay","ShopeePay"],
+  "Convert E-Wallet": [
+    "GoPay ke DANA","DANA ke GoPay","GoPay ke OVO","OVO ke GoPay",
+    "ShopeePay ke DANA","DANA ke ShopeePay","ShopeePay ke OVO","OVO ke ShopeePay",
+    "DANA ke OVO","OVO ke DANA","Lainnya (tulis di catatan)"
+  ],
+  "Cash ↔ E-Wallet": [
+    "E-Wallet to Cash — GoPay","E-Wallet to Cash — DANA","E-Wallet to Cash — OVO","E-Wallet to Cash — ShopeePay",
+    "Cash to E-Wallet — GoPay","Cash to E-Wallet — DANA","Cash to E-Wallet — OVO","Cash to E-Wallet — ShopeePay"
+  ],
   "Top-up Game": ["Mobile Legends","Free Fire","PUBG Mobile","Game lainnya (konfirmasi admin)"]
 };
 
@@ -147,6 +158,8 @@ const TARGET_CONFIG = {
   "Paket Data": ["Nomor HP tujuan","Masukkan nomor HP (contoh: 08xxxxxxxxxx)"],
   "Token Listrik": ["Nomor meter / ID pelanggan","Masukkan nomor meter atau ID pelanggan"],
   "Top-up E-Wallet": ["Nomor akun / HP tujuan","Masukkan nomor HP akun e-wallet"],
+  "Convert E-Wallet": ["Nomor akun / HP pengirim dan penerima","Tulis nomor akun/HP kedua e-wallet di sini"],
+  "Cash ↔ E-Wallet": ["Detail akun dan area COD","Tulis nomor akun e-wallet serta area/jadwal pertemuan"],
   "Top-up Game": ["User ID / Player ID","Masukkan User ID atau Player ID game"]
 };
 
@@ -163,23 +176,43 @@ function refreshOrderProducts() {
   const config = TARGET_CONFIG[category] || ["Nomor / ID tujuan","Masukkan data tujuan"];
   document.getElementById("targetLabel").textContent = config[0];
   orderTarget.placeholder = config[1];
-  document.getElementById("targetHint").textContent = category === "Top-up Game"
-    ? "Untuk beberapa game, admin mungkin perlu meminta server atau zone ID."
-    : "Periksa kembali data tujuan sebelum mengirim pesanan.";
+  const hint = {
+    "Top-up Game": "Untuk beberapa game, admin mungkin perlu meminta server atau zone ID.",
+    "Convert E-Wallet": "Cantumkan nomor/akun asal dan tujuan. Admin akan mengonfirmasi biaya dan ketersediaan.",
+    "Cash ↔ E-Wallet": "Khusus offline. Cantumkan area dan waktu pertemuan; jangan kirim PIN atau OTP."
+  };
+  document.getElementById("targetHint").textContent = hint[category] || "Periksa kembali data tujuan sebelum mengirim pesanan.";
+  updateGameServerField();
   updateOrderSummary();
+}
+
+function updateGameServerField() {
+  if (!serverGroup || !orderServer) return;
+  const isMobileLegends = orderCategory.value === "Top-up Game" && orderProduct.value === "Mobile Legends";
+  serverGroup.hidden = !isMobileLegends;
+  orderServer.required = isMobileLegends;
+  if (!isMobileLegends) orderServer.value = "";
 }
 
 function updateOrderSummary() {
   if (!orderCategory || !orderProduct) return;
   document.getElementById("summaryCategory").textContent = orderCategory.value;
   document.getElementById("summaryProduct").textContent = orderProduct.value;
-  document.getElementById("summaryTarget").textContent = orderTarget.value.trim() || "Belum diisi";
+  const target = orderTarget.value.trim() || "Belum diisi";
+  const server = serverGroup && !serverGroup.hidden && orderServer.value.trim()
+    ? " (Zone ID: " + orderServer.value.trim() + ")"
+    : "";
+  document.getElementById("summaryTarget").textContent = target + server;
 }
 
 if (orderCategory) {
   orderCategory.addEventListener("change", refreshOrderProducts);
-  orderProduct.addEventListener("change", updateOrderSummary);
+  orderProduct.addEventListener("change", () => {
+    updateGameServerField();
+    updateOrderSummary();
+  });
   orderTarget.addEventListener("input", updateOrderSummary);
+  if (orderServer) orderServer.addEventListener("input", updateOrderSummary);
   refreshOrderProducts();
 }
 
@@ -189,10 +222,16 @@ if (orderForm) {
     const category = orderCategory.value;
     const product = orderProduct.value;
     const target = orderTarget.value.trim();
+    const server = serverGroup && !serverGroup.hidden ? orderServer.value.trim() : "";
     const note = orderNote.value.trim();
     if (!target) {
       orderTarget.focus();
       alert("Silakan isi nomor atau ID tujuan terlebih dahulu.");
+      return;
+    }
+    if (serverGroup && !serverGroup.hidden && !server) {
+      orderServer.focus();
+      alert("Silakan isi Zone ID / Server ID Mobile Legends.");
       return;
     }
     if (!/^62\d{8,13}$/.test(WHATSAPP_NUMBER)) {
@@ -204,7 +243,8 @@ if (orderForm) {
       "",
       "Kategori: " + category,
       "Produk/Nominal: " + product,
-      TARGET_CONFIG[category][0] + ": " + target,
+      (TARGET_CONFIG[category]?.[0] || "Detail tujuan") + ": " + target,
+      server ? "Zone ID / Server ID: " + server : "",
       note ? "Catatan: " + note : "",
       "",
       "Mohon konfirmasi ketersediaan dan total harga sebelum saya melakukan pembayaran."
@@ -246,4 +286,33 @@ if (orderForm) {
   const orderForm = document.getElementById('orderForm');
   if (orderForm) orderForm.addEventListener('submit', () => react('Pesanan siap dikirim! Pastikan datanya sudah benar.'));
   document.querySelectorAll('.hero-actions a, .nav-cta').forEach(link => link.addEventListener('click', () => react('Siap bantu! Kita lanjut ke pemesanan.')));
+})();
+
+
+// Reveal halus saat bagian website mulai terlihat.
+(() => {
+  const targets = document.querySelectorAll(
+    ".hero-copy,.section-heading,.service-card,.order-form,.order-summary,.about-art,.about-copy,.step,.contact-panel"
+  );
+  if (!targets.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("reveal-ready");
+  targets.forEach((el, index) => {
+    el.classList.add("reveal");
+    if (el.classList.contains("service-card") || el.classList.contains("step")) {
+      el.style.transitionDelay = `${(index % 4) * 70}ms`;
+    }
+  });
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach(el => el.classList.add("is-visible"));
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
+  targets.forEach(el => observer.observe(el));
 })();

@@ -67,64 +67,85 @@ body{position:relative;isolation:isolate;background:#050b18}
 @media(prefers-reduced-motion:reduce){.mascot,.mascot-card,.wallet-orbit,.mascot-chat,.arm-right{animation:none!important;transition:none!important}}
 
 
-/* === QYURO PAY mascot video hero === */
-.mascot-video-stage{
-  height:620px;
-  overflow:hidden;
-  isolation:isolate;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#000;
-  border-radius:28px;
+/* QYURO PAY animated mascot video */
+.mascot-video-stage{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;min-width:0;min-height:560px;overflow:hidden;border-radius:34px;background:radial-gradient(ellipse at 50% 55%,rgba(36,91,190,.18),rgba(5,10,22,.35) 48%,rgba(5,10,22,0) 76%)}
+.mascot-video-glow{position:absolute;z-index:-1;width:72%;aspect-ratio:1;border-radius:50%;background:rgba(36,105,255,.18);filter:blur(70px);pointer-events:none}
+.mascot-video{display:block;width:100%;height:100%;max-height:650px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 24px 38px rgba(0,0,0,.35));}
+@media(max-width:900px){.mascot-video-stage{min-height:460px}.mascot-video{max-height:520px}}
+@media(max-width:650px){.mascot-video-stage{min-height:390px;margin-top:4px;border-radius:24px}.mascot-video{max-height:440px;width:100%}}
+@media(max-width:370px){.mascot-video-stage{min-height:340px}.mascot-video{max-height:380px}}
+
+
+/* QYURO PAY — graphite / silver visual refresh */
+:root{
+  --bg:#111214;--panel:#1b1d20;--panel2:#24272b;--text:#f2f2f2;
+  --muted:#a8aaae;--blue:#aeb4bc;--cyan:#e0e3e7;--line:rgba(220,225,232,.13)
 }
-.video-glow{
-  position:absolute;
-  width:66%;
-  aspect-ratio:1;
-  border-radius:50%;
-  background:#174c91;
-  filter:blur(95px);
-  opacity:.22;
-  pointer-events:none;
-}
-.hero-mascot-video{
-  position:relative;
-  z-index:1;
-  display:block;
-  height:min(590px,96%);
-  width:auto;
-  max-width:100%;
-  object-fit:contain;
-  background:#050b18;
-  border-radius:20px;
-  box-shadow:0 24px 70px #0008;
-}
-.video-caption{
-  position:absolute;
-  z-index:2;
-  bottom:22px;
-  left:50%;
-  transform:translateX(-50%);
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:9px 13px;
-  border:1px solid #29415e;
-  border-radius:999px;
-  background:rgba(7,15,27,.88);
-  color:#a9c4e4;
-  font:700 9px Manrope,sans-serif;
-  letter-spacing:1.5px;
-  white-space:nowrap;
-}
-.video-status-dot{width:6px;height:6px;border-radius:50%;background:#58d7a0;box-shadow:0 0 10px #58d7a0}
-@media(max-width:800px){
-  .mascot-video-stage{height:520px}
-  .hero-mascot-video{height:min(490px,95%)}
-}
+body{background:#111214;color:var(--text)}
+body{background-image:radial-gradient(ellipse at 15% 8%,rgba(190,198,208,.09),transparent 34%),radial-gradient(ellipse at 88% 48%,rgba(130,137,147,.07),transparent 36%)}
+.ambient-one,.ambient-two{background:#aab1ba;opacity:.09}
+.site-header{background:rgba(17,18,20,.82)}
+.brand-mark,.loader-mark{background:linear-gradient(145deg,#777e87,#363a40);box-shadow:0 7px 22px #0008}
+.brand-name b,.loader-brand b{color:#c9cdd2}
+.eyebrow{color:#c2c6cc}
+.hero h1 span,.section h2 span{background:linear-gradient(90deg,#f1f2f4,#9299a2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.status-dot,.live-dot{background:#c5cbd2;box-shadow:0 0 12px #c5cbd2}
+.nav-cta{background:#292c30;border-color:#484d54}
+.button-primary{background:linear-gradient(115deg,#777e87,#454a51);box-shadow:0 10px 28px #0007;color:#fff}
+.button-quiet{border-color:#45494f;color:#e0e2e5}
+.button:hover{box-shadow:0 12px 30px #0008}
+.payment-card{background:linear-gradient(135deg,#555b63 0%,#30343a 55%,#1d2024 100%);border-color:#aeb4bc42}
+.card-glow{background:#c6cbd1}
+.float-pill{background:#25282c;border-color:#555b63;color:#eceef0}
+.pill-symbol{color:#d2d6db}
+.service-card,.step{background:linear-gradient(145deg,rgba(38,41,45,.94),rgba(25,27,30,.94));border-color:var(--line)}
+.service-card:hover{border-color:#c1c7cf99;box-shadow:0 16px 36px #0005}
+.service-card-highlight{background:linear-gradient(140deg,#484d54,#292d32);border-color:#9ba2aa77}
+.service-card>a{color:#d4d8dd}
+.icon-blue,.icon-violet,.icon-cyan,.icon-green,.icon-orange,.icon-white{background:#383c42;color:#e0e3e7}
+.about-section{background:linear-gradient(100deg,rgba(25,27,30,.94),rgba(32,34,38,.86))}
+.about-art{background:radial-gradient(circle at 50% 42%,#555b63 0,#33373d 37%,#1b1d20 75%);border-color:#747b8466}
+.about-logo strong b{color:#d5d9de}
+.about-caption span,.value-list b{color:#c4c9cf}
+.order-form,.order-summary{background:linear-gradient(145deg,rgba(39,42,46,.97),rgba(25,27,30,.97))}
+.form-group select,.form-group input,.form-group textarea{background:#17191c;border-color:#4a4e54}
+.form-group select:focus,.form-group input:focus,.form-group textarea:focus{border-color:#b7bdc5;box-shadow:0 0 0 3px #c5cbd21a}
+.form-group select option{background:#17191c}
+.contact-panel{border-color:#62697088;background:radial-gradient(circle at 90% 0%,#aeb4bc1c,transparent 42%),linear-gradient(115deg,#30343a,#1d2024)}
+.social-link{color:#e1e3e6}
+.loader-track span{background:linear-gradient(90deg,#777e87,#e0e3e7);box-shadow:0 0 12px #aeb4bc}
+.page-loader{background:#111214}
+.starfield{opacity:.32}
+.mascot-video-stage{min-height:490px;background:radial-gradient(ellipse at 50% 58%,rgba(190,198,208,.12),rgba(10,11,13,.2) 48%,transparent 76%)}
+.mascot-video-glow{background:rgba(200,205,212,.14)}
+.mascot-video{animation:mascotFloat 5s ease-in-out infinite;filter:drop-shadow(0 24px 38px rgba(0,0,0,.55))}
+@keyframes mascotFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.012)}}
+.service-card,.step,.order-form,.order-summary,.contact-panel{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.service-card{position:relative;overflow:hidden}
+.service-card:before{content:"";position:absolute;inset:-1px;background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.07) 48%,transparent 78%);transform:translateX(-130%);transition:transform .65s ease;pointer-events:none}
+.service-card:hover:before{transform:translateX(130%)}
+.service-card:hover{transform:translateY(-6px) scale(1.012)}
+.step:hover{transform:translateY(-4px);border-color:#aeb4bc66}
+.button-primary{position:relative;overflow:hidden}
+.button-primary:after{content:"";position:absolute;top:-80%;left:-40%;width:25%;height:260%;background:#ffffff25;transform:rotate(25deg);transition:left .55s ease}
+.button-primary:hover:after{left:130%}
+.reveal-ready .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal-ready .reveal.is-visible{opacity:1;transform:translateY(0)}
 @media(max-width:650px){
-  .mascot-video-stage{height:440px;margin-top:8px;border-radius:20px}
-  .hero-mascot-video{height:min(410px,94%);max-width:100%}
-  .video-caption{bottom:13px;font-size:8px}
+  .hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:22px}
+  .hero-visual{order:-1;width:100%;height:300px;min-height:0;margin:0 auto 4px;transform:none}
+  .mascot-video-stage{min-height:0;height:300px;max-height:300px;border-radius:22px}
+  .mascot-video{height:100%;width:100%;max-height:300px;object-fit:contain;object-position:center}
+  .hero-copy{order:1}
+  .hero h1{margin-top:12px}
+  .hero-benefits{flex-wrap:wrap;gap:17px}
 }
+@media(max-width:380px){.hero-visual,.mascot-video-stage{height:260px;max-height:260px}}
+@media(prefers-reduced-motion:reduce){
+  .mascot-video{animation:none!important}
+  .service-card,.step,.button{transition:none!important}
+  .reveal-ready .reveal{opacity:1;transform:none;transition:none}
+}
+
+/* Keep the Mobile Legends server field hidden until that game is selected. */
+#serverGroup[hidden]{display:none!important}
