@@ -264,3 +264,37 @@ body{background-image:radial-gradient(ellipse at 15% 8%,rgba(190,198,208,.09),tr
     padding: 8px 6px !important;
   }
 }
+
+/* QYURO PAY — final monochrome graphite/silver pass */
+:root{
+  --bg:#111214;--panel:#1b1d20;--panel2:#25282c;--text:#f2f2f2;
+  --muted:#a8aaae;--blue:#c3c7cd;--cyan:#e0e3e7;--line:rgba(220,225,232,.14);
+}
+.ambient-one,.ambient-two{background:#aeb4bc!important;opacity:.055!important}
+body{background-color:#111214!important}
+.site-header{background:rgba(17,18,20,.88)!important;border-color:var(--line)!important}
+.brand-name b,.loader-brand b,.hero-subtitle span{color:#c6cbd1!important}
+.eyebrow,.hero-badge,.trust-line,.trust-icon,.trust-line i{color:#c3c7cd!important}
+.hero h1 span,.section h2 span{background:linear-gradient(90deg,#f1f2f4,#9299a2)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.button-primary{background:linear-gradient(115deg,#777e87,#454a51)!important;box-shadow:0 10px 28px #0007!important}
+.button-quiet,.nav-cta{color:#e0e2e5!important;border-color:#45494f!important}
+.nav-cta{background:#292c30!important}
+.hero-benefits{border-color:#555b6380!important;background:linear-gradient(130deg,rgba(42,45,49,.92),rgba(23,25,28,.88))!important}
+.hero-benefits>span{color:#c6cbd1!important;text-shadow:none!important}
+.hero-benefits small{color:#e0e2e5!important}
+.payment-card,.service-card-highlight,.about-art,.contact-panel{background:linear-gradient(140deg,#3a3e44,#202327)!important;border-color:#747b8466!important}
+.card-label,.card-bottom span,.card-balance-label,.pill-symbol,.about-caption span,.value-list b,.step-icon{color:#d0d4d9!important}
+.card-glow,.mascot-video-glow{background:rgba(190,198,208,.12)!important}
+.float-pill,.service-card,.step,.order-form,.order-summary{background:linear-gradient(145deg,#292c30,#1b1d20)!important;border-color:var(--line)!important}
+.service-card:hover,.step:hover{border-color:#aeb4bc88!important}
+.icon-blue,.icon-violet,.icon-cyan,.icon-green,.icon-orange,.icon-white{background:#383c42!important;color:#e0e3e7!important}
+.service-card>a,.social-link,.value-list div{color:#e0e2e5!important}
+.about-section{background:linear-gradient(100deg,#17191c,#202226)!important}
+.contact-panel{background:linear-gradient(115deg,#30343a,#1d2024)!important}
+.form-group select:focus,.form-group input:focus,.form-group textarea:focus{border-color:#b7bdc5!important;box-shadow:0 0 0 3px #c5cbd21a!important}
+.step-number,.small-note,.footer-inner>span,.back-top,.footer-disclaimer{color:#92979e!important}
+.mascot-video-stage{background:radial-gradient(ellipse at 50% 58%,rgba(190,198,208,.10),rgba(17,18,20,.18) 52%,transparent 78%)!important}
+/* Remove the old black watermark-cover patch; it created an obvious black corner. */
+.mascot-video-stage:after{content:none!important;display:none!important}
+.mascot-video{animation:mascotFloat 5s ease-in-out infinite!important;filter:drop-shadow(0 18px 28px rgba(0,0,0,.38))!important}
+@keyframes mascotFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.008)}}

@@ -47,8 +47,8 @@
   const draw = () => {
     ctx.clearRect(0, 0, width, height);
     const gradient = ctx.createRadialGradient(width * .52, height * .38, 0, width * .52, height * .38, Math.max(width, height) * .75);
-    gradient.addColorStop(0, "rgba(12,43,86,.24)");
-    gradient.addColorStop(1, "rgba(3,8,19,0)");
+    gradient.addColorStop(0, "rgba(150,156,165,.10)");
+    gradient.addColorStop(1, "rgba(17,18,20,0)");
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, width, height);
     stars.forEach(s => {
@@ -59,9 +59,9 @@
       const alpha = s.a * (.68 + Math.sin(s.phase) * .32);
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(151,202,255,${alpha})`;
+      ctx.fillStyle = `rgba(205,210,217,${alpha * .72})`;
       ctx.shadowBlur = s.r > 1 ? 8 : 3;
-      ctx.shadowColor = "rgba(63,151,255,.8)";
+      ctx.shadowColor = "rgba(190,198,208,.45)";
       ctx.fill();
     });
     ctx.shadowBlur = 0;
