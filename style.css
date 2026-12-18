@@ -65,3 +65,66 @@ body{position:relative;isolation:isolate;background:#050b18}
 @media(max-width:900px){.hero{grid-template-columns:1fr 1fr;width:calc(100% - 42px);gap:0}.mascot-stage{transform:scale(.84);transform-origin:center}.hero h1{font-size:58px}.hero-subtitle{font-size:29px}}
 @media(max-width:650px){.hero{width:calc(100% - 34px);grid-template-columns:1fr;padding-top:48px}.hero h1{font-size:60px}.hero-subtitle{font-size:28px}.hero-benefits{max-width:100%}.mascot-stage{height:480px;transform:scale(.77);transform-origin:top center;margin:20px -35px -80px}.mascot{left:26%;bottom:55px}.card-wave{right:-2%}.card-think{right:-5%}.card-cheer{right:-2%}.mascot-chat{left:0;bottom:-5px}.wallet-orbit{right:14%;top:12%}}
 @media(prefers-reduced-motion:reduce){.mascot,.mascot-card,.wallet-orbit,.mascot-chat,.arm-right{animation:none!important;transition:none!important}}
+
+
+/* === QYURO PAY mascot video hero === */
+.mascot-video-stage{
+  height:620px;
+  overflow:hidden;
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#000;
+  border-radius:28px;
+}
+.video-glow{
+  position:absolute;
+  width:66%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:#174c91;
+  filter:blur(95px);
+  opacity:.22;
+  pointer-events:none;
+}
+.hero-mascot-video{
+  position:relative;
+  z-index:1;
+  display:block;
+  height:min(590px,96%);
+  width:auto;
+  max-width:100%;
+  object-fit:contain;
+  background:#050b18;
+  border-radius:20px;
+  box-shadow:0 24px 70px #0008;
+}
+.video-caption{
+  position:absolute;
+  z-index:2;
+  bottom:22px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 13px;
+  border:1px solid #29415e;
+  border-radius:999px;
+  background:rgba(7,15,27,.88);
+  color:#a9c4e4;
+  font:700 9px Manrope,sans-serif;
+  letter-spacing:1.5px;
+  white-space:nowrap;
+}
+.video-status-dot{width:6px;height:6px;border-radius:50%;background:#58d7a0;box-shadow:0 0 10px #58d7a0}
+@media(max-width:800px){
+  .mascot-video-stage{height:520px}
+  .hero-mascot-video{height:min(490px,95%)}
+}
+@media(max-width:650px){
+  .mascot-video-stage{height:440px;margin-top:8px;border-radius:20px}
+  .hero-mascot-video{height:min(410px,94%);max-width:100%}
+  .video-caption{bottom:13px;font-size:8px}
+}
